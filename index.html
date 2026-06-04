@@ -1,0 +1,2142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nassima Sail — Data Universe</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<style>
+
+    /* ================= BACKGROUND ================= */
+
+
+
+/* couche arrière */
+.data-bg{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:linear-gradient(135deg,#0a0a0f,#1a1a40,#2b1f5e);
+  z-index:-3;
+}
+
+.language-switch{
+  display:flex;
+  gap:15px;
+  margin-left:20px;
+}
+
+.language-switch a{
+  text-decoration:none;
+  font-size:22px;
+  transition:0.3s;
+}
+
+.language-switch a:hover{
+  transform:scale(1.2);
+}
+
+/* couche intermédiaire (flou + lumière) */
+.data-bg-layer{
+  position:fixed;
+  width:100%;
+  height:100%;
+  z-index:-2;
+
+  background:
+    radial-gradient(circle at 20% 30%, #4f8ef7aa, transparent),
+    radial-gradient(circle at 80% 60%, #ff6ec7aa, transparent),
+    radial-gradient(circle at 50% 80%, #00d4ffaa, transparent);
+
+  filter:blur(120px);
+  transform:translateZ(0);
+}
+
+/* chiffres */
+.numbers span{
+  position:absolute;
+  font-family:monospace;
+  color:rgba(255,255,255,0.15);
+  animation:float linear infinite;
+  will-change:transform;
+}
+
+/* animation verticale */
+@keyframes float{
+  from{
+    transform:translateY(100vh) scale(0.8);
+    opacity:0;
+  }
+  20%{opacity:1;}
+  to{
+    transform:translateY(-10vh) scale(1.2);
+    opacity:0;
+  }
+}
+
+.expertise-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:25px;
+}
+
+.expertise-tags span{
+
+  padding:10px 16px;
+
+  border-radius:25px;
+
+  background:rgba(255,255,255,0.05);
+
+  border:1px solid rgba(255,255,255,0.08);
+
+  backdrop-filter:blur(10px);
+
+  font-size:13px;
+
+  transition:0.3s;
+}
+
+.expertise-tags span:hover{
+
+  transform:translateY(-3px);
+
+  background:linear-gradient(
+    90deg,
+    rgba(79,142,247,0.3),
+    rgba(255,110,199,0.3)
+  );
+
+  border-color:rgba(255,255,255,0.2);
+
+  box-shadow:
+    0 0 20px rgba(79,142,247,0.4);
+
+}
+/* effet glass coloré */
+.data-bg::before{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:
+    radial-gradient(circle at 20% 30%, #4f8ef755, transparent),
+    radial-gradient(circle at 80% 60%, #ff6ec755, transparent),
+    radial-gradient(circle at 50% 80%, #00d4ff55, transparent);
+  filter:blur(80px);
+}
+
+/* ================= NUMBERS ================= */
+
+.numbers span{
+  position:absolute;
+  color:rgba(255,255,255,0.15);
+  font-size:14px;
+  animation:float linear infinite;
+  font-family:monospace;
+}
+
+.numbers{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100vw;
+  height:100vh;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:-1;
+}
+
+@keyframes float{
+  from{
+    transform:translateY(100vh);
+    opacity:0;
+  }
+  20%{opacity:1;}
+  to{
+    transform:translateY(-10vh);
+    opacity:0;
+  }
+}
+
+
+
+/* ================= GLOBAL ================= */
+
+.neural-core{
+  position:relative;
+  width:180px;
+  height:180px;
+  flex-shrink:0;
+}
+
+/* noyau */
+
+.core{
+  position:absolute;
+  top:50%;
+  left:50%;
+
+  width:70px;
+  height:70px;
+
+  transform:translate(-50%,-50%);
+
+  border-radius:50%;
+
+  background:
+  radial-gradient(
+    circle,
+    #00d4ff,
+    #4f8ef7,
+    #ff6ec7
+  );
+
+  box-shadow:
+  0 0 40px #00d4ff,
+  0 0 80px #4f8ef7;
+
+  animation:pulse 3s infinite;
+}
+
+/* orbites */
+
+.orbit{
+  position:absolute;
+  inset:0;
+
+  border-radius:50%;
+
+  border:1px solid rgba(255,255,255,0.08);
+}
+
+.orbit1{
+  animation:rotate 15s linear infinite;
+}
+
+.orbit2{
+  transform:scale(0.8);
+  animation:rotate 10s linear infinite reverse;
+}
+
+.orbit3{
+  transform:scale(1.2);
+  animation:rotate 20s linear infinite;
+}
+
+/* noeuds */
+
+.node{
+  position:absolute;
+
+  width:12px;
+  height:12px;
+
+  border-radius:50%;
+
+  background:#00d4ff;
+
+  box-shadow:0 0 15px #00d4ff;
+}
+
+.n1{
+  top:10%;
+  left:50%;
+}
+
+.n2{
+  top:70%;
+  left:10%;
+}
+
+.n3{
+  top:30%;
+  right:10%;
+}
+
+.n4{
+  bottom:10%;
+  left:60%;
+}
+
+@keyframes rotate{
+  from{
+    transform:rotate(0deg);
+  }
+
+  to{
+    transform:rotate(360deg);
+  }
+}
+
+@keyframes pulse{
+
+  0%{
+    transform:
+    translate(-50%,-50%)
+    scale(1);
+  }
+
+  50%{
+    transform:
+    translate(-50%,-50%)
+    scale(1.1);
+  }
+
+  100%{
+    transform:
+    translate(-50%,-50%)
+    scale(1);
+  }
+}
+body{
+  margin:0;
+  background:#0a0a0f;
+  font-family:"DM Sans";
+  color:white;
+  overflow:hidden;
+}
+
+/* CANVAS */
+
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:-1;
+}
+
+.intro{
+  max-width:500px;
+  margin-top:20px;
+  line-height:1.6;
+  opacity:0.9;
+}
+
+.legend{
+  display:block;
+  margin-top:15px;
+  font-size:0.9rem;
+  opacity:0.6;
+}
+
+/* ================= NAVBAR ================= */
+
+/* NAV CONTAINER */
+.nav{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  backdrop-filter:blur(10px);
+  z-index:1000;
+}
+
+/* INNER WRAPPER (clé du fix) */
+.nav-inner{
+  max-width:1200px;
+  margin:0 auto;
+  padding:20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+/* LOGO */
+.logo{
+  font-family:"Space Grotesk";
+  font-size:28px;
+  font-weight:700;
+
+  background:linear-gradient(
+    90deg,
+    #4f8ef7,
+    #00d4ff,
+    #ff6ec7
+  );
+
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+/* LINKS */
+
+.nav-links a{
+  position:relative;
+  padding:8px 16px;
+  border-radius:20px;
+  text-decoration:none;
+  color:white;
+  font-weight:500;
+  transition:all 0.3s ease;
+}
+
+/* effet glow derrière */
+.nav-links a::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:20px;
+  background:linear-gradient(90deg,#4f8ef7,#00d4ff,#ff6ec7);
+  opacity:0;
+  transition:0.3s;
+  z-index:-1;
+  filter:blur(8px);
+}
+
+/* hover */
+.nav-links a:hover{
+  color:#fff;
+  transform:translateY(-2px);
+}
+
+.nav-links a:hover::before{
+  opacity:1;
+}
+/* RESET BUG */
+
+
+/* ================= HERO ================= */
+
+.hero{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+.hero h1{
+  font-family:"Space Grotesk";
+  font-size:4rem;
+  margin:0;
+}
+
+.gradient{
+  background:linear-gradient(90deg,#4f8ef7,#00d4ff,#ff6ec7);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.hero p{
+  opacity:0.8;
+  margin-top:15px;
+}
+
+/* ================= BUTTON ================= */
+
+.btn{
+  margin-top:30px;
+  padding:12px 25px;
+  border-radius:30px;
+  border:none;
+  background:linear-gradient(90deg,#4f8ef7,#ff6ec7);
+  color:white;
+  cursor:pointer;
+  font-weight:500;
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:scale(1.05);
+}
+
+/* ================= CURSOR ================= */
+
+.cursor{
+  width:15px;
+  height:15px;
+  border:2px solid #00d4ff;
+  border-radius:50%;
+  position:fixed;
+  pointer-events:none;
+}
+
+
+/* ================= WINDOW ================= */
+
+.window{
+  position:absolute;
+
+  top:50%;
+  left:50%;
+  transform:translate(-50%, -50%);
+
+  width:600px;
+  max-width:90%;
+  border-radius:16px;
+  overflow:hidden;
+
+  background:rgba(20,20,40,0.7);
+  backdrop-filter:blur(25px);
+
+  border:1px solid rgba(255,255,255,0.1);
+  box-shadow:0 30px 80px rgba(0,0,0,0.7);
+
+  transition:0.3s;
+}
+
+
+
+/* HEADER */
+
+.window-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  padding:10px;
+  cursor:grab;
+
+  background:linear-gradient(90deg,#4f8ef7,#ff6ec7);
+}
+
+/* DOTS */
+
+.dots{
+  display:flex;
+  gap:6px;
+}
+
+.dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+}
+
+.red{background:#ff5f56;}
+.yellow{background:#ffbd2e;}
+.green{background:#27c93f;}
+
+/* BODY */
+
+.window-body{
+  padding:30px;
+}
+
+.title{
+  font-size:12px;
+  opacity:0.8;
+}
+
+
+#boot-screen{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:#0a0a0f;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+
+.boot-content{
+  font-family:monospace;
+  color:#00d4ff;
+  font-size:14px;
+  line-height:1.8;
+  opacity:0.9;
+}
+
+.boot-content p{
+  opacity:0;
+}
+
+/* effet glow subtil */
+.boot-done{
+  color:#4f8ef7;
+}
+
+
+.profile-pic{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  margin-bottom:10px;
+  border:2px solid #4f8ef7;
+}
+
+.role{
+  opacity:0.7;
+  margin-bottom:10px;
+}
+
+.desc{
+  font-size:14px;
+  line-height:1.5;
+  opacity:0.85;
+}
+
+.formation{
+  margin-top:10px;
+  font-size:13px;
+  opacity:0.7;
+}
+
+.hint{
+  margin-top:15px;
+  font-size:12px;
+  opacity:0.5;
+}
+
+.window-body{
+  display:flex;
+  gap:25px;
+  align-items:flex-start;
+  padding:35px;
+}
+
+.window-body h3{
+  margin-top:10px;
+  font-size:20px;
+}
+
+.profile-pic{
+  width:110px;
+  height:110px;
+  flex-shrink:0;
+}
+
+.window:hover{
+  transform:translate(-50%, -50%) scale(1.02);
+}
+
+.profile-text{
+  max-width:380px;
+}
+
+.window-body h3{
+  font-size:28px;
+  margin-bottom:5px;
+}
+
+.role{
+  font-size:16px;
+  margin-bottom:10px;
+}
+
+.desc{
+  font-size:15px;
+  line-height:1.6;
+}
+
+.window::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(120deg, transparent, rgba(255,255,255,0.05), transparent);
+  pointer-events:none;
+}
+
+/* ================= HORIZONTAL SCROLL ================= */
+
+.scroll-container{
+  display:block;
+  width:100%;
+}
+
+.panel{
+  width:100%;
+  min-height:100vh;
+  padding:80px 0;
+  display:flex;
+  justify-content:center;
+  flex-shrink:0;
+  align-items:flex-start;
+  padding-top:120px;
+}
+
+/* snap propre */
+.scroll-container{
+  scroll-snap-type: x mandatory;
+}
+
+.panel{
+  scroll-snap-align: start;
+  overflow-y:auto;
+}
+
+/* IMPORTANT */
+body{
+  overflow-x:hidden;
+  overflow-y:auto;
+}
+
+
+.experience{
+  width:700px;
+  max-width:90%;
+}
+
+.experience h2{
+  font-family:"Space Grotesk";
+  font-size:32px;
+  margin-bottom:30px;
+}
+
+/* timeline */
+.timeline{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:30px;
+}
+
+/* ligne centrale */
+.timeline::before{
+  content:"";
+  position:absolute;
+  left:20px;
+  top:0;
+  width:2px;
+  height:100%;
+  background:linear-gradient(#4f8ef7,#ff6ec7);
+}
+
+/* card */
+.exp-card{
+  position:relative;
+  padding:20px 20px 20px 50px;
+  border-radius:12px;
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.08);
+  backdrop-filter:blur(10px);
+  transition:0.3s;
+}
+
+.exp-card:hover{
+  transform:translateX(5px);
+  box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+/* point */
+.exp-card::before{
+  content:"";
+  position:absolute;
+  left:12px;
+  top:25px;
+  width:15px;
+  height:15px;
+  border-radius:50%;
+  background:#4f8ef7;
+}
+
+/* texte */
+.exp-card h3{
+  margin:0;
+  font-size:18px;
+}
+
+.date{
+  font-size:13px;
+  opacity:0.6;
+  margin-bottom:10px;
+}
+
+/* badge */
+.badge{
+  display:inline-block;
+  padding:4px 10px;
+  border-radius:20px;
+  font-size:11px;
+  margin-bottom:10px;
+  background:#ff6ec7;
+}
+
+.badge.blue{
+  background:#4f8ef7;
+}
+
+
+.projects{
+  width:1000px;
+  max-width:90%;
+}
+
+.projects h2{
+  font-family:"Space Grotesk";
+  font-size:32px;
+  margin-bottom:40px;
+}
+
+/* GRID */
+.projects-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+  gap:25px;
+}
+
+/* CARD */
+.project-card{
+  position:relative;
+  padding:20px;
+  border-radius:16px;
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.08);
+  overflow:hidden;
+  transition:0.3s;
+}
+
+/* glow */
+.project-glow{
+  position:absolute;
+  width:200%;
+  height:200%;
+  top:-50%;
+  left:-50%;
+  background:radial-gradient(circle,#4f8ef755,transparent);
+  opacity:0;
+  transition:0.4s;
+}
+
+.project-card:hover .project-glow{
+  opacity:1;
+}
+
+/* hover effect */
+.project-card:hover{
+  transform:translateY(-5px) scale(1.02);
+  box-shadow:0 20px 50px rgba(0,0,0,0.6);
+}
+
+/* TEXT */
+.project-card h3{
+  margin-bottom:10px;
+  font-size:18px;
+}
+
+.project-card p{
+  font-size:14px;
+  opacity:0.8;
+}
+
+/* STACK */
+.stack{
+  margin-top:10px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.stack span{
+  font-size:11px;
+  padding:4px 8px;
+  border-radius:10px;
+  background:rgba(255,255,255,0.08);
+}
+
+/* BUTTON */
+.github-btn{
+  display:inline-block;
+  margin-top:15px;
+  text-decoration:none;
+  font-size:13px;
+  color:#00d4ff;
+  transition:0.3s;
+}
+
+.github-btn:hover{
+  color:#ff6ec7;
+}
+
+
+.split-container{
+  width:1100px;
+  max-width:95%;
+  display:flex;
+  height:70%;
+}
+
+/* LEFT */
+.split-left{
+  flex:1;
+  padding:40px;
+  border-right:1px solid rgba(255,255,255,0.1);
+}
+
+.split-left h2{
+  font-family:"Space Grotesk";
+  font-size:28px;
+  margin-bottom:25px;
+}
+
+/* RIGHT */
+.split-right{
+  flex:1;
+  padding:40px;
+}
+
+.split-right h2{
+  font-family:"Space Grotesk";
+  font-size:28px;
+  margin-bottom:25px;
+}
+
+/* EDUCATION CARD */
+.edu-card{
+  margin-bottom:20px;
+  padding:20px;
+  border-radius:14px;
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.08);
+  transition:0.3s;
+}
+
+.edu-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+/* SKILLS GRID */
+.skills-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+}
+
+.skill{
+  padding:12px;
+  border-radius:10px;
+  text-align:center;
+  font-size:13px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.08);
+  transition:0.3s;
+}
+
+.skill:hover{
+  background:linear-gradient(90deg,#4f8ef7,#ff6ec7);
+  transform:scale(1.05);
+}
+
+
+
+.data-skills{
+  width:1000px;
+  max-width:90%;
+}
+
+.data-skills h2{
+  font-family:"Space Grotesk";
+  font-size:32px;
+  margin-bottom:40px;
+  text-align:center;
+}
+
+/* grid */
+.skills-categories{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+  gap:20px;
+}
+
+/* card */
+.category{
+
+  padding:25px;
+
+  border-radius:18px;
+
+  background:rgba(255,255,255,0.03);
+
+  border:1px solid rgba(255,255,255,0.08);
+
+  backdrop-filter:blur(12px);
+
+  transition:0.35s;
+
+  position:relative;
+
+  overflow:hidden;
+
+  min-height:160px;
+}
+
+/* glow subtil */
+.category::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle,#4f8ef733,transparent);
+  opacity:0;
+  transition:0.3s;
+}
+
+.category:hover::before{
+  opacity:1;
+}
+
+/* hover */
+.category:hover{
+
+  transform:translateY(-8px);
+
+  border-color:rgba(79,142,247,0.4);
+
+  box-shadow:
+    0 15px 40px rgba(79,142,247,0.15);
+}
+
+/* titre */
+.category h3{
+
+  margin-bottom:15px;
+
+  font-size:18px;
+
+  font-family:"Space Grotesk";
+
+  color:#00d4ff;
+}
+
+/* contenu */
+.category p{
+
+  line-height:1.8;
+
+  opacity:0.85;
+
+  font-size:14px;
+}
+
+/* ================= SPLIT LAYOUT ================= */
+
+.split-container{
+  width:1100px;
+  max-width:95%;
+  display:flex;
+  position:relative;
+  min-height:70%;
+  align-items:flex-start;
+
+}
+
+
+
+/* séparation verticale élégante */
+.split-container::before{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:10%;
+  width:1px;
+  height:80%;
+  background:linear-gradient(#4f8ef7,#ff6ec7);
+  opacity:0.3;
+}
+
+/* LEFT */
+.split-left{
+  flex:1;
+  padding:40px;
+}
+
+/* RIGHT */
+.split-right{
+  flex:1;
+  padding:40px;
+}
+
+/* TITRES */
+.split-left h2,
+.split-right h2{
+  font-family:"Space Grotesk";
+  font-size:28px;
+  margin-bottom:25px;
+}
+
+/* ================= UNIFIED CARD ================= */
+
+.card{
+  padding:16px;
+  border-radius:14px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);
+  backdrop-filter:blur(10px);
+  transition:0.3s;
+  margin-bottom:15px;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+/* contenu formations */
+.card h3{
+  margin-bottom:5px;
+  font-size:16px;
+}
+
+.card p{
+  font-size:14px;
+  opacity:0.8;
+}
+
+.card span{
+  font-size:12px;
+  opacity:0.5;
+}
+
+/* ================= GRID (skills & langues) ================= */
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+  margin-bottom:30px;
+}
+
+/* version compacte */
+.small{
+  text-align:center;
+  font-size:13px;
+  padding:12px;
+}
+
+/* hover spécial pour skills */
+.small:hover{
+  background:linear-gradient(90deg,#4f8ef7,#ff6ec7);
+}
+
+.modal{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.8);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+}
+
+.modal-content{
+  width:600px;
+  max-width:90%;
+  padding:30px;
+  border-radius:16px;
+  background:#111;
+  border:1px solid rgba(255,255,255,0.1);
+  backdrop-filter:blur(20px);
+  animation:fadeIn 0.4s ease;
+}
+
+.close{
+  float:right;
+  font-size:22px;
+  cursor:pointer;
+}
+
+.modal-content h2{
+  margin-bottom:10px;
+}
+
+.modal-content ul{
+  margin-top:10px;
+  padding-left:20px;
+}
+
+.modal-content a{
+  display:inline-block;
+  margin-top:15px;
+  color:#00d4ff;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+.exp-domain{
+
+  display:inline-block;
+
+  margin-bottom:15px;
+
+  padding:8px 14px;
+
+  border-radius:20px;
+
+  background:rgba(255,110,199,0.15);
+
+  border:1px solid rgba(255,110,199,0.3);
+
+  font-size:12px;
+
+  letter-spacing:1px;
+}
+
+.exp-domain.blue{
+
+  background:rgba(79,142,247,0.15);
+
+  border:1px solid rgba(79,142,247,0.3);
+}
+
+.problem-box{
+
+  margin-top:20px;
+  margin-bottom:20px;
+
+  padding:18px;
+
+  border-radius:14px;
+
+  background:rgba(255,255,255,0.03);
+
+  border:1px solid rgba(255,255,255,0.08);
+}
+
+.problem-label{
+
+  display:block;
+
+  font-size:11px;
+
+  letter-spacing:2px;
+
+  color:#00d4ff;
+
+  margin-bottom:10px;
+}
+
+.problem-box p{
+
+  margin:0;
+
+  font-size:16px;
+
+  font-weight:500;
+
+  line-height:1.6;
+}
+
+.mission,
+.impact,
+.learning{
+
+  margin-top:20px;
+}
+
+.mission h4,
+.impact h4,
+.learning h4{
+
+  color:#00d4ff;
+
+  margin-bottom:10px;
+
+  font-size:14px;
+}
+
+.impact ul{
+
+  padding-left:18px;
+}
+
+.impact li{
+
+  margin-bottom:8px;
+}
+
+.exp-tags{
+
+  display:flex;
+
+  flex-wrap:wrap;
+
+  gap:10px;
+
+  margin-top:25px;
+}
+
+.exp-tags span{
+
+  padding:8px 14px;
+
+  border-radius:20px;
+
+  background:rgba(255,255,255,0.05);
+
+  border:1px solid rgba(255,255,255,0.08);
+
+  font-size:12px;
+
+  transition:0.3s;
+}
+
+.exp-tags span:hover{
+
+  transform:translateY(-3px);
+
+  background:linear-gradient(
+    90deg,
+    rgba(79,142,247,0.3),
+    rgba(255,110,199,0.3)
+  );
+
+  box-shadow:
+  0 0 20px rgba(79,142,247,0.3);
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:scale(0.9);}
+  to{opacity:1; transform:scale(1);}
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+<div class="cursor"></div>
+<div class="data-bg"></div>
+<div class="numbers"></div>
+<div class="data-bg-layer"></div>
+
+<div id="boot-screen">
+
+  <div class="boot-content">
+    <p>Initializing system...</p>
+    <p>Loading neural network...</p>
+    <p>Mapping data structures...</p>
+    <p class="boot-done">System ready.</p>
+  </div>
+
+</div>
+
+<div class="scroll-container">
+
+  <!-- PANEL 1 : PROFILE -->
+  <section class="panel">
+    
+    <div class="window" id="profileWindow">
+
+      <div class="window-header">
+        <div class="dots">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <span class="title">profile.exe</span>
+      </div>
+
+      <div class="window-body">
+
+        <div class="neural-core">
+
+  <div class="core"></div>
+
+  <div class="orbit orbit1"></div>
+  <div class="orbit orbit2"></div>
+  <div class="orbit orbit3"></div>
+
+  <div class="node n1"></div>
+  <div class="node n2"></div>
+  <div class="node n3"></div>
+  <div class="node n4"></div>
+
+</div>
+
+        <div class="profile-text">
+          <h3>Nassima Sail</h3>
+
+
+<p class="role">
+Data Scientist · IA · Analyse de Réseaux
+</p>
+
+
+          <p class="desc">
+            Derrière chaque jeu de données se cache une structure, un signal ou une histoire qui mérite d'être comprise.
+
+J'explore ces structures à travers la Data Science, l'analyse de réseaux et l'intelligence artificielle afin de transformer des données complexes en connaissances exploitables.
+
+Avec curiosité, rigueur.
+          </p>
+
+          <div class="expertise-tags">
+
+  <span>Graph Analytics</span>
+
+  <span>Machine Learning</span>
+
+  <span>NLP</span>
+
+  <span>Computer Vision</span>
+
+  <span>Data Engineering</span>
+
+</div>
+
+          <p class="formation">
+            Master Data Science —  Claude Bernard Lyon 1 University
+          </p>
+
+          <p class="hint">
+            Scroll  pour explorer mon univers
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- PANEL 2 -->
+  <section class="panel" id="experience">
+    <div class="experience">
+
+      <h2>Expériences</h2>
+
+      <div class="timeline">
+
+        <div class="exp-card">
+
+  <span class="exp-domain"> INDUSTRIE AUTOMOBILE</span>
+
+  <h3>AMPÈRE · RENAULT</h3>
+
+  <p class="date">
+    Data Scientist · Février 2026 – Juillet 2026
+  </p>
+
+  <div class="problem-box">
+
+    <span class="problem-label">
+      PROBLÈME TRAITÉ
+    </span>
+
+    <p>
+      Comment identifier une panne avant qu'elle
+      n'affecte le véhicule ?
+    </p>
+
+  </div>
+
+  <div class="mission">
+
+    <h4>Mission</h4>
+
+    <p>
+      Détecter les signaux faibles annonciateurs
+      de défaillances sur véhicules électriques
+      à partir de données industrielles multi-sources.
+    </p>
+
+  </div>
+
+  <div class="impact">
+
+    <h4>Travaux réalisés</h4>
+
+    <ul>
+      <li>Développement de modèles multimodaux</li>
+      <li>Analyse de données multi-sources</li>
+      <li>Détection d'anomalies complexes</li>
+      <li>Benchmark de solutions IA industrielles</li>
+      <li>Maintenance prédictive</li>
+    </ul>
+
+  </div>
+
+  <div class="learning">
+
+    <h4>Ce que j'ai appris</h4>
+
+    <p>
+      Transformer des données industrielles
+      hétérogènes en indicateurs exploitables
+      pour la prise de décision.
+    </p>
+
+  </div>
+
+  <div class="exp-tags">
+
+    <span>IA</span>
+    <span>Multimodal</span>
+    <span>Industrie</span>
+    <span>Maintenance Prédictive</span>
+
+  </div>
+
+</div>
+
+       <div class="exp-card">
+
+  <span class="exp-domain blue">
+     MOBILITÉ & TRANSPORTS
+  </span>
+
+  <h3>Laboratoire Aménagement Économie Transports - ENTPE </h3>
+
+  <p class="date">
+    Data Analyst · Mai 2023 – Août 2023
+  </p>
+
+  <div class="problem-box">
+
+    <span class="problem-label">
+      PROBLÈME TRAITÉ
+    </span>
+
+    <p>
+      Comment les usagers adaptent-ils leurs
+      déplacements après une perturbation ?
+    </p>
+
+  </div>
+
+  <div class="mission">
+
+    <h4>Mission</h4>
+
+    <p>
+      Comprendre l'évolution des comportements
+      de mobilité à partir de données d'enquêtes et de séries temporelles.
+    </p>
+
+  </div>
+
+  <div class="impact">
+
+    <h4>Travaux réalisés</h4>
+
+    <ul>
+      <li>Nettoyage de données d'enquêtes</li>
+      <li>Analyse de séries temporelles</li>
+      <li>Étude des comportements utilisateurs</li>
+      <li>Visualisation des tendances</li>
+    </ul>
+
+  </div>
+
+  <div class="learning">
+
+    <h4>Ce que j'ai appris</h4>
+
+    <p>
+      Les données ne décrivent pas uniquement
+      des systèmes. Elles racontent aussi
+      des comportements humains.
+    </p>
+
+  </div>
+
+  <div class="exp-tags">
+
+    <span>Time Series</span>
+    <span>Data Analysis</span>
+    <span>Mobility</span>
+
+  </div>
+
+</div>
+
+    </div>
+  </section>
+
+  <section class="panel" id="skills">
+
+  <div class="data-skills">
+
+   <h2>Compétences & domaines d'exploration</h2>
+
+    <div class="skills-categories">
+
+  <div class="category">
+    <h3> Intelligence Artificielle</h3>
+    <p>
+      Machine Learning · Deep Learning · NLP · Computer Vision · LLM ·
+      Scikit-Learn · TensorFlow · PyTorch
+    </p>
+  </div>
+
+  <div class="category">
+    <h3> Réseaux & Graphes</h3>
+    <p>
+      Neo4j · Graph Analytics · Community Detection · Network Analysis
+    </p>
+  </div>
+
+  <div class="category">
+    <h3> Analyse Avancée</h3>
+    <p>
+      Time Series · Clustering · Data Mining · Anomaly Detection ·
+      Predictive Analytics
+    </p>
+  </div>
+
+  <div class="category">
+    <h3> Data Engineering</h3>
+    <p>
+      Data Preparation · 
+Data Integration ·
+Feature Engineering · Data Pipelines · PostgreSQL · BigQuery · Spark
+    </p>
+  </div>
+
+  <div class="category">
+    <h3> Outils & Déploiement</h3>
+    <p>
+      Git · Docker · n8n · AWS · Google Cloud Platform
+    </p>
+  </div>
+
+  <div class="category">
+    <h3> Langages</h3>
+    <p>
+      Python · SQL · R · Java · C++
+    </p>
+  </div>
+
+</div>
+
+    </div>
+
+  </div>
+
+</section>
+  <!-- PANEL 3 : PROJECTS -->
+
+    <section class="panel" id="projet">
+
+  <div class="projects">
+
+    <h2>Projets</h2>
+
+    <div class="projects-grid">
+
+      <!-- CARD 1 -->
+      <div class="project-card" onclick="openProject('p1')">
+
+  <div class="project-glow"></div>
+
+  <h3>Career Matching AI</h3>
+
+  <p>
+    Assistant de carrière hybride basé sur Machine Learning + GenAI.
+Le projet compare un CV à des offres d’emploi, calcule un score de compatibilité et, si l’utilisateur donne son consentement, déclenche un agent IA (n8n) pour générer une explication du score et une lettre de motivation personnalisée.
+  </p>
+
+  <div class="stack">
+    <span>Python</span>
+    <span>LLM</span>
+    <span>n8n</span>
+  </div>
+
+</div>
+      <!-- CARD 2 -->
+      <div class="project-card" onclick="openProject('p2')">
+        <div class="project-glow"></div>
+
+        <h3>Analyse politique réseaux</h3>
+
+        <p>
+          Analyse des dynamiques politiques autour des élections présidentielles
+  américaines via graph analytics, NLP et détection de communautés
+  sur le réseau social Bluesky.
+        </p>
+
+        <div class="stack">
+          <span>Neo4j</span>
+          <span>Python</span>
+        </div>
+
+        
+      </div>
+
+      <div class="project-card" onclick="openProject('p5')">
+
+  <div class="project-glow"></div>
+
+  <h3>Écrans, Sommeil & Bien-être</h3>
+
+  <p>
+    Expérience interactive de data visualisation explorant l’impact
+    de l’exposition aux écrans sur le sommeil et le bien-être via
+    une narration immersive en scrollytelling.
+  </p>
+
+  <div class="stack">
+    <span>D3.js</span>
+    <span>DataViz</span>
+    <span>Scrollytelling</span>
+    <span>Python</span>
+  </div>
+
+</div>
+
+<div class="project-card" onclick="openProject('p6')">
+
+  <div class="project-glow"></div>
+
+  <h3>Graph Summarization via MDL</h3>
+
+  <p>
+    Implémentation d’algorithmes avancés de compression de graphes
+    via le principe du Minimum Description Length (MDL),
+    intégrés directement dans Neo4j sous forme de plugin.
+  </p>
+
+  <div class="stack">
+    <span>Neo4j</span>
+    <span>Graph Analytics</span>
+    <span>Java</span>
+    <span>MDL</span>
+  </div>
+
+</div>
+
+<div class="project-card" onclick="openProject('p7')">
+
+  <div class="project-glow"></div>
+
+  <h3>Robot Vision System</h3>
+
+  <p>
+    Système de vision temps réel recevant des flux vidéo via UDP
+    et détectant automatiquement objets et robots grâce à OpenCV.
+  </p>
+
+  <div class="stack">
+    <span>OpenCV</span>
+    <span>Computer Vision</span>
+    <span>UDP</span>
+    <span>Python</span>
+  </div>
+
+</div>
+
+<div class="project-card" onclick="openProject('p8')">
+
+  <div class="project-glow"></div>
+
+  <h3>GISCOP × PESTIMAT</h3>
+
+  <p>
+    Plateforme d’intégration de données croisant expositions
+    professionnelles et pesticides afin d’évaluer les risques
+    d’exposition via un système de scoring avancé.
+  </p>
+
+  <div class="stack">
+    <span>PostgreSQL</span>
+    <span>Flask</span>
+    <span>Data Integration</span>
+    <span>Python</span>
+  </div>
+
+</div>
+
+      
+
+    </div>
+
+  </div>
+
+
+  </section>
+
+  <!-- PANEL 4 -->
+  <section class="panel" id="formation">
+
+  <div class="split-container">
+
+    <!-- LEFT : DIPLOMES -->
+    <div class="split-left">
+
+      <h2>Formations</h2>
+
+      <div class="card">
+        <h3>Master Data Science</h3>
+        <p>Université Claude Bernard Lyon 1</p>
+        <span>2023 — 2026</span>
+      </div>
+
+      <div class="card">
+        <h3>Licence Informatique</h3>
+        <p>Université Claude Bernard Lyon 1</p>
+        <span>2019 — 2023</span>
+      </div>
+      <div class="card">
+        <h3>Baccalauréat Français</h3>
+        <p>Alger, Algérie</p>
+        <span>2018 — 2019</span>
+      </div>
+
+      <div class="card">
+        <h3>Baccalauréat Génie électrique</h3>
+        <p>Azazga, Algérie</p>
+        <span>2017 — 2018</span>
+      </div>
+
+    </div>
+
+    <!-- RIGHT : SOFT SKILLS -->
+    <div class="split-right">
+
+      <h2>Soft Skills</h2>
+
+      <div class="grid">
+
+        <div class="card small">Analyse critique</div>
+        <div class="card small">Curiosité</div>
+        <div class="card small">Communication</div>
+        <div class="card small">Autonomie</div>
+        <div class="card small">Adaptabilité</div>
+        <div class="card small">Travail collaboratif</div>
+
+      </div>
+
+      <h2>Langues</h2>
+
+      <div class="grid">
+
+        <div class="skill">Français natif</div>
+        <div class="skill">Anglais B2</div>
+        <div class="skill">Berbère natif</div>
+        <div class="skill">Arabe C2</div>
+
+    </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+</div>
+
+
+<!-- NAVBAR -->
+
+<nav class="nav">
+  <div class="nav-inner">
+
+    <div class="logo">
+  NΣ
+</div>
+
+    <div class="nav-links">
+
+  <a href="#experience">Expériences</a>
+
+  <a href="#skills">Skills</a>
+
+  <a href="#projet">Projets</a>
+
+  <a href="#formation">Formations</a>
+
+</div>
+
+<div class="language-switch">
+
+  <a href="index.html">🇫🇷</a>
+
+  <a href="en/index.html">🇬🇧</a>
+
+</div>
+
+
+  </div>
+</nav>
+
+<!-- HERO -->
+
+
+
+
+<script>
+
+const container = document.querySelector(".numbers");
+
+function createNumber(){
+
+  const span = document.createElement("span");
+
+  span.innerText = Math.random() > 0.5 ? "1" : "0";
+
+  span.style.left = Math.random()*window.innerWidth + "px";
+  let depth = Math.random();
+
+  span.style.fontSize = (depth*25 + 10) + "px";
+  span.style.opacity = depth;
+  span.style.filter = `blur(${(1-depth)*2}px)`;
+  span.style.animationDuration = (Math.random()*10 + 5) + "s";
+
+  container.appendChild(span);
+
+  setTimeout(()=>{
+    span.remove();
+  },15000);
+}
+
+setInterval(createNumber, 50);
+
+
+
+const bgLayer = document.querySelector(".data-bg-layer");
+const numbers = document.querySelector(".numbers");
+
+document.addEventListener("mousemove", e => {
+
+  let x = (e.clientX / window.innerWidth - 0.5);
+  let y = (e.clientY / window.innerHeight - 0.5);
+
+  bgLayer.style.transform = `translate(${x*30}px, ${y*30}px)`;
+  numbers.style.transform = `translate(${x*60}px, ${y*60}px)`;
+
+});
+
+
+/* ✅ FIX DRAG WINDOW */
+
+const windowEl = document.getElementById("profileWindow");
+
+if(windowEl){
+
+  const header = windowEl.querySelector(".window-header");
+
+  let isDragging = false;
+  let offsetX, offsetY;
+
+  
+  header.addEventListener("mousedown", (e)=>{
+    isDragging = true;
+    offsetX = e.clientX - windowEl.offsetLeft;
+    offsetY = e.clientY - windowEl.offsetTop;
+  });
+
+  document.addEventListener("mousemove", (e)=>{
+    if(!isDragging) return;
+
+    windowEl.style.left = (e.clientX - offsetX) + "px";
+    windowEl.style.top = (e.clientY - offsetY) + "px";
+  });
+
+  document.addEventListener("mouseup", ()=>{
+    isDragging = false;
+  });
+
+}
+
+
+/* BOOT ANIMATION */
+
+const lines = document.querySelectorAll(".boot-content p");
+
+let delay = 0;
+
+lines.forEach((line)=>{
+  setTimeout(()=>{
+    line.style.opacity = 1;
+  }, delay);
+
+  delay += 800;
+});
+
+/*  SAFE REMOVE BOOT */
+
+setTimeout(()=>{
+  const boot = document.getElementById("boot-screen");
+
+  if(boot){
+    boot.style.opacity = 0;
+    boot.style.transition = "1s";
+
+    setTimeout(()=>{
+      boot.style.display = "none";
+    },1000);
+  }
+
+}, delay + 500);
+
+
+const projectsData = {
+
+  p1:{
+    title:"Career Matching AI",
+    desc:"Système intelligent qui compare un CV à des offres d’emploi et génère une lettre personnalisée.",
+    details:[
+      "Score de compatibilité CV / offre",
+      "Génération automatique avec LLM",
+      "Pipeline automatisé avec n8n",
+      "Approche MLOps"
+    ],
+    link:"https://github.com/nassima06/Carreer-Matching-"
+  },
+
+ p2:{
+  title:"Polarisation politique sur Bluesky",
+
+  desc:"Projet de Data Mining analysant la polarisation politique autour des élections présidentielles américaines via l’étude des interactions sociales et du langage sur Bluesky.",
+
+  details:[
+    "Construction d’un graphe d’interactions utilisateurs",
+    "Détection de communautés (Louvain & Modularity)",
+    "Mesures de centralité et influence",
+    "Analyse NLP et vectorisation TF-IDF",
+    "Clustering K-Means et réduction de dimension (PCA, t-SNE)",
+    "Étude des stances politiques",
+    "Analyse des dynamiques sociales et sémantiques",
+    "Dataset scientifique POLITISKY24"
+  ],
+
+  link:"https://github.com/nassima06/election-presidentielle-americaine"
+},
+
+  p5:{
+  title:"Écrans, Sommeil & Bien-être",
+
+  desc:"Projet de visualisation interactive analysant l’impact de l’exposition quotidienne aux écrans sur le bien-être physique, psychique et social.",
+
+  details:[
+    "Narration immersive en scrollytelling",
+    "Visualisations interactives avec D3.js",
+    "Analyse des habitudes de sommeil",
+    "Étude des disparités générationnelles",
+    "Pré-traitement de données avec Python",
+    "Données issues de l’INSEE"
+  ],
+
+  link:"https://github.com/nassima06/screen-life"
+},
+
+p6:{
+  title:"Graph Summarization via MDL",
+
+  desc:"Projet de recherche et d’implémentation d’algorithmes de graph summarization basés sur le Minimum Description Length (MDL), intégrés directement dans Neo4j.",
+
+  details:[
+    "Implémentation de Greedy MDL",
+    "Implémentation de Randomized MDL",
+    "Implémentation de ApxMdl",
+    "Plugin Neo4j entièrement fonctionnel",
+    "Manipulation de graphes SNAP",
+    "Compression et résumé de graphes",
+    "Optimisation des calculs MDL",
+    "Graph analytics avancé"
+  ],
+
+  link:"https://github.com/nassima06/graph-summarization"
+},
+
+p7:{
+  title:"Robot Vision System",
+
+  desc:"Application de computer vision temps réel recevant des flux vidéo via UDP afin de détecter des objets et robots à partir d’un traitement HSV avancé.",
+
+  details:[
+    "Réception vidéo temps réel via UDP",
+    "Architecture multi-threadée",
+    "Détection d’objets avec OpenCV",
+    "Filtrage HSV avancé",
+    "Détection de robots verts",
+    "Détection de balles rouges et bleues",
+    "Analyse de contours et formes",
+    "Traitement vidéo non bloquant"
+  ],
+
+  link:"https://github.com/nassima06/projet-robotique"
+},
+
+p8:{
+  title:"GISCOP × PESTIMAT",
+
+  desc:"Projet d’intégration et de qualité des données visant à croiser des données d’exposition professionnelle avec des bases toxicologiques afin d’évaluer les risques d’exposition aux pesticides.",
+
+  details:[
+    "Architecture médiateur/source (GAV)",
+    "Intégration de données hétérogènes",
+    "Matching temporel entre expositions et pesticides",
+    "Base PostgreSQL hébergée sur NeonDB",
+    "Interface web Flask",
+    "Scoring toxicologique et patient",
+    "Automatisation via scripts Python",
+    "Génération de données réalistes avec Faker",
+    "Visualisation et exploration des résultats"
+  ],
+
+  report:"rapport_IQD.pdf"
+},
+
+};
+
+function openProject(id){
+
+  const project = projectsData[id];
+
+  document.getElementById("modal-title").innerText = project.title;
+  document.getElementById("modal-desc").innerText = project.desc;
+
+
+  const list = document.getElementById("modal-details");
+  list.innerHTML = "";
+
+  project.details.forEach(item=>{
+    const li = document.createElement("li");
+    li.innerText = item;
+    list.appendChild(li);
+  });
+
+  const btn = document.getElementById("modal-link");
+
+  if(project.link){
+    btn.href = project.link;
+    btn.innerText = "View on GitHub ↗";
+  }
+
+  if(project.report){
+    btn.href = project.report;
+    btn.innerText = "Download Report 📄";
+  }
+
+  document.getElementById("projectModal").style.display = "flex";
+
+  document.getElementById("projectModal").style.display = "flex";
+}
+
+function closeModal(){
+  document.getElementById("projectModal").style.display = "none";
+}
+
+
+</script>
+
+<div id="projectModal" class="modal">
+
+  <div class="modal-content">
+
+    <span class="close" onclick="closeModal()">×</span>
+
+    <h2 id="modal-title"></h2>
+
+    <p id="modal-desc"></p>
+
+    <ul id="modal-details"></ul>
+
+    <a id="modal-link" href="#" target="_blank">Voir sur GitHub ↗</a>
+
+  </div>
+
+
+
+</div>
+</body>
+</html>
+
+
